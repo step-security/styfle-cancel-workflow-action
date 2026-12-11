@@ -1,0 +1,38 @@
+{
+  "name": "@step-security/cancel-workflow-action",
+  "private": true,
+  "author": "step-security",
+  "publisher": "step-security",
+  "version": "0.13.1",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "ncc build src/index.ts --license LICENSES.txt",
+    "format": "prettier --write '**/*.ts'",
+    "format-check": "prettier --check '**/*.ts'"
+  },
+  "dependencies": {
+    "@actions/core": "2.0.2",
+    "@actions/github": "7.0.0",
+    "axios": "^1.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "@vercel/ncc": "0.36.1",
+    "prettier": "2.8.3",
+    "typescript": "4.9.5"
+  },
+  "homepage": "https://github.com/step-security/styfle-cancel-workflow-action#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/step-security/styfle-cancel-workflow-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/step-security/styfle-cancel-workflow-action/issues"
+  },
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=24",
+    "yarn": ">=4"
+  }
+}
