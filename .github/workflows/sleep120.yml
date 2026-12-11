@@ -2,10 +2,19 @@ name: Sleep120
 
 on: [push]
 
+permissions: {}
+
 jobs:
   task:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     name: Task
     steps:
-      - uses: actions/setup-node@v7
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       - run: echo 'Sleeping...'; sleep 120; echo 'Done.';
