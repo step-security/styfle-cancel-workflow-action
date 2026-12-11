@@ -12,7 +12,7 @@
     "format-check": "prettier --check '**/*.ts'"
   },
   "dependencies": {
-    "@actions/core": "2.0.2",
+    "@actions/core": "3.0.1",
     "@actions/github": "7.0.0",
     "axios": "^1.22.0"
   },
