@@ -54,7 +54,7 @@ async function main() {
       const {
         data: { workflows: allWorkflows },
       } = await octokit.rest.actions.listRepoWorkflows({ owner, repo });
-      allWorkflows.forEach(w => workflow_ids.push(String(w.id)));
+      allWorkflows.forEach((w: { id: number }) => workflow_ids.push(String(w.id)));
     } else {
       // The user provided one or more workflow id
       workflow_id
@@ -85,12 +85,12 @@ async function main() {
         let cancelBefore = new Date(current_run.created_at);
         if (all_but_latest) {
           const n = workflow_runs
-            .map(run => new Date(run.created_at).getTime())
-            .reduce((a, b) => Math.max(a, b), cancelBefore.getTime());
+            .map((run: any) => new Date(run.created_at).getTime())
+            .reduce((a: number, b: number) => Math.max(a, b), cancelBefore.getTime());
           cancelBefore = new Date(n);
         }
         const runningWorkflows = workflow_runs.filter(
-          run =>
+          (run: any) =>
             run.head_repository.id === trigger_repo_id &&
             run.id !== current_run.id &&
             (ignore_sha || run.head_sha !== headSha) &&
